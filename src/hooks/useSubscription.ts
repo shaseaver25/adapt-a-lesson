@@ -93,11 +93,12 @@ export function useSubscription() {
     checkSubscription();
   }, [checkSubscription]);
 
-  // Periodic refresh every 60 seconds
+  // Refresh every 10 minutes. This used to run every 60s, which meant one edge
+  // function call per open tab per minute for a value that changes about once a month.
   useEffect(() => {
     if (!user) return;
     
-    const interval = setInterval(checkSubscription, 60000);
+    const interval = setInterval(checkSubscription, 10 * 60 * 1000);
     return () => clearInterval(interval);
   }, [user, checkSubscription]);
 

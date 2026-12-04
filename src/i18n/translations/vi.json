@@ -44,7 +44,13 @@
     "hasAccount": "Đã có tài khoản?",
     "logIn": "Đăng nhập",
     "successTitle": "Kiểm tra email của bạn",
-    "successMessage": "Kiểm tra email để xác minh tài khoản trước khi đăng nhập."
+    "successMessage": "Kiểm tra email để xác minh tài khoản trước khi đăng nhập.",
+    "haveAccount": "Đã có tài khoản?",
+    "signIn": "Đăng nhập",
+    "termsPrefix": "Khi tạo tài khoản, bạn đồng ý với",
+    "terms": "Điều khoản dịch vụ",
+    "and": "và",
+    "privacy": "Chính sách quyền riêng tư"
   },
   "forgotPassword": {
     "title": "Đặt lại mật khẩu",

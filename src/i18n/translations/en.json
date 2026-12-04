@@ -49,7 +49,13 @@
     "hasAccount": "Already have an account?",
     "logIn": "Log in",
     "successTitle": "Check your email",
-    "successMessage": "Check your email to verify your account before logging in."
+    "successMessage": "Check your email to verify your account before logging in.",
+    "haveAccount": "Already have an account?",
+    "signIn": "Log in",
+    "termsPrefix": "By creating an account, you agree to our",
+    "terms": "Terms of Service",
+    "and": "and",
+    "privacy": "Privacy Policy"
   },
   "forgotPassword": {
     "title": "Reset your password",

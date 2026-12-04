@@ -48,7 +48,7 @@ function GettingStartedVideoPlayer() {
   return <div className="aspect-video bg-foreground relative">
       {/* WCAG SC 4.1.2: the player is focusable, so it needs a name a screen
           reader can announce. The name tracks which part is playing. */}
-      <video ref={videoRef} src={videos[currentVideo]} aria-label={`Getting started, part ${currentVideo + 1} of ${videos.length}`} onEnded={handleVideoEnd} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} className="w-full h-full object-cover" controls playsInline />
+      <video ref={videoRef} src={videos[currentVideo]} aria-label={`Getting started, part ${currentVideo + 1} of ${videos.length}`} onEnded={handleVideoEnd} onPlay={() => setIsPlaying(true)} onPause={() => setIsPlaying(false)} className="w-full h-full object-cover" controls playsInline preload="none" />
       {!isPlaying && <button onClick={handlePlay} className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition-colors">
           <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
             <Play className="w-8 h-8 text-secondary ml-1" fill="currentColor" />
@@ -353,7 +353,7 @@ export default function Landing() {
               <div className="relative w-full" style={{
               paddingTop: '56.25%'
             }}>
-                <iframe src="https://player.vimeo.com/video/1147251547?h=1d0d9465af&badge=0&autopause=0&player_id=0&app_id=58479" frameBorder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" className="absolute top-0 left-0 w-full h-full" title="Getting Started with Authentic Learning Studio" />
+                <iframe loading="lazy" src="https://player.vimeo.com/video/1147251547?h=1d0d9465af&badge=0&autopause=0&player_id=0&app_id=58479" frameBorder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" className="absolute top-0 left-0 w-full h-full" title="Getting Started with Authentic Learning Studio" />
               </div>
               <div className="p-6">
                 <h3 className="font-display text-xl font-bold text-foreground mb-1">
@@ -413,7 +413,7 @@ export default function Landing() {
             textAlternative: 'A silent screen recording. In the Let’s Get REAL studio, a rubric is set up for a 2nd-grade music lesson: an assessment description, three learning objectives about reading music notes, four criteria and a K–2 grade level. Under Authentic Learning Mode, authenticity analysis, process documentation and live verification are switched on, and process log and draft history are chosen as the artifacts students must provide. Running the analysis returns a vulnerability score of 54 out of 100, rated high risk: the strengths are that it requires a live presentation and collaboration, and the weaknesses are that the reflection prompts are generic, the output is written only, and the topic is not tied to anywhere specific. Four recommendations follow; one is applied and the analysis runs again. The finished rubric describes four performance levels — Exemplary, Proficient, Developing and Beginning — for how fully a student can answer questions about their own work, and is followed by a teacher-only verification guide listing artifacts to collect before grading and questions to ask afterwards.'
           }].map((video, i) => <div key={i} className="bg-background rounded-2xl overflow-hidden shadow-xl hover:-translate-y-2 hover:shadow-2xl transition-all">
                 <div className="aspect-video bg-gradient-to-br from-foreground to-foreground/80 relative">
-                  <video src={video.videoUrl} aria-label={video.title} controls className="w-full h-full object-cover" />
+                  <video src={video.videoUrl} aria-label={video.title} controls preload="metadata" className="w-full h-full object-cover" />
                 </div>
                 <div className="p-5">
                   <h3 className="font-display text-lg font-bold text-foreground mb-2">{video.title}</h3>
@@ -462,7 +462,7 @@ That's why we built something that actually works.</p>
             {/* Shannon Seaver Card */}
             <div className="bg-card rounded-3xl overflow-hidden shadow-xl hover:-translate-y-2 hover:shadow-2xl transition-all">
               <div className="aspect-square bg-gradient-to-br from-accent/50 to-primary/50 relative">
-                <img src={shannonPhoto} alt="Shannon Seaver" className="w-full h-full object-cover" />
+                <img src={shannonPhoto} alt="Shannon Seaver" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
               <div className="p-8 text-center">
                 <h3 className="font-display text-2xl font-bold text-foreground mb-1">Shannon Seaver</h3>
@@ -484,7 +484,7 @@ That's why we built something that actually works.</p>
             {/* Jena Zangs Card */}
             <div className="bg-card rounded-3xl overflow-hidden shadow-xl hover:-translate-y-2 hover:shadow-2xl transition-all">
               <div className="aspect-square bg-gradient-to-br from-accent/50 to-primary/50 relative">
-                <img src={jenaPhoto} alt="Jena Zangs" className="w-full h-full object-cover" />
+                <img src={jenaPhoto} alt="Jena Zangs" loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
               <div className="p-8 text-center">
                 <h3 className="font-display text-2xl font-bold text-foreground mb-1">Jena Zangs</h3>

@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { usePageViewTracker } from "@/hooks/usePageViewTracker";
@@ -8,36 +9,47 @@ import { DifferentiationProvider } from "@/contexts/DifferentiationContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { I18nProvider } from "@/i18n";
 import Landing from "./pages/Landing";
-import Index from "./pages/Index";
-import StudentGroups from "./pages/StudentGroups";
-import SavedLessons from "./pages/SavedLessons";
-import SavedRubrics from "./pages/SavedRubrics";
-import SavedAssessments from "./pages/SavedAssessments";
-import AudioUsage from "./pages/AudioUsage";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import ForgotPassword from "./pages/ForgotPassword";
-import SessionManagement from "./pages/SessionManagement";
-import Terms from "./pages/Terms";
-import Privacy from "./pages/Privacy";
-import Admin from "./pages/Admin";
-import Profile from "./pages/Profile";
-import LessonView from "./pages/LessonView";
-import LessonAudioView from "./pages/LessonAudioView";
-import NotFound from "./pages/NotFound";
-import Pricing from "./pages/Pricing";
-import PaymentSuccess from "./pages/PaymentSuccess";
-import Feedback from "./pages/Feedback";
-import HelpCenter from "./pages/HelpCenter";
-import HelpArticle from "./pages/HelpArticle";
-import SubmitTicket from "./pages/SubmitTicket";
-import MyTickets from "./pages/MyTickets";
-import TicketDetail from "./pages/TicketDetail";
-import MarketingSurvey from "./pages/MarketingSurvey";
-import SettingsCanvas from "./pages/SettingsCanvas";
-import OAuthConsent from "./pages/OAuthConsent";
+const Index = lazy(() => import("./pages/Index"));
+const StudentGroups = lazy(() => import("./pages/StudentGroups"));
+const SavedLessons = lazy(() => import("./pages/SavedLessons"));
+const SavedRubrics = lazy(() => import("./pages/SavedRubrics"));
+const SavedAssessments = lazy(() => import("./pages/SavedAssessments"));
+const AudioUsage = lazy(() => import("./pages/AudioUsage"));
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const SessionManagement = lazy(() => import("./pages/SessionManagement"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Admin = lazy(() => import("./pages/Admin"));
+const Profile = lazy(() => import("./pages/Profile"));
+const LessonView = lazy(() => import("./pages/LessonView"));
+const LessonAudioView = lazy(() => import("./pages/LessonAudioView"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const PaymentSuccess = lazy(() => import("./pages/PaymentSuccess"));
+const Feedback = lazy(() => import("./pages/Feedback"));
+const HelpCenter = lazy(() => import("./pages/HelpCenter"));
+const HelpArticle = lazy(() => import("./pages/HelpArticle"));
+const SubmitTicket = lazy(() => import("./pages/SubmitTicket"));
+const MyTickets = lazy(() => import("./pages/MyTickets"));
+const TicketDetail = lazy(() => import("./pages/TicketDetail"));
+const MarketingSurvey = lazy(() => import("./pages/MarketingSurvey"));
+const SettingsCanvas = lazy(() => import("./pages/SettingsCanvas"));
+const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 
 const queryClient = new QueryClient();
+
+// Each page is its own chunk so a visitor to the landing page doesn't download
+// the studio, the admin console and the charting library before seeing anything.
+function RouteFallback() {
+  return (
+    <div className="min-h-screen flex items-center justify-center" role="status" aria-live="polite">
+      <div className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+      <span className="sr-only">Loading…</span>
+    </div>
+  );
+}
 
 function PageViewTracker() {
   usePageViewTracker();
@@ -54,6 +66,7 @@ const App = () => (
             <Sonner />
             <BrowserRouter>
               <PageViewTracker />
+              <Suspense fallback={<RouteFallback />}>
               <Routes>
                 <Route path="/" element={<Landing />} />
                 <Route path="/studio" element={<Index />} />
@@ -87,6 +100,7 @@ const App = () => (
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
+              </Suspense>
             </BrowserRouter>
           </DifferentiationProvider>
         </TooltipProvider>
