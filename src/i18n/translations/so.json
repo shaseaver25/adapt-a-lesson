@@ -44,7 +44,13 @@
     "hasAccount": "Horay ma u haysatay akoon?",
     "logIn": "Soo gal",
     "successTitle": "Hubi iimaylkaaga",
-    "successMessage": "Hubi iimaylkaaga si aad u xaqiijiso akoonkaaga ka hor intaadan soo galin."
+    "successMessage": "Hubi iimaylkaaga si aad u xaqiijiso akoonkaaga ka hor intaadan soo galin.",
+    "haveAccount": "Horay ma u haysatay akoon?",
+    "signIn": "Soo gal",
+    "termsPrefix": "By creating an account, you agree to our",
+    "terms": "Terms of Service",
+    "and": "and",
+    "privacy": "Privacy Policy"
   },
   "forgotPassword": {
     "title": "Dib u deji eraygaaga sirta ah",

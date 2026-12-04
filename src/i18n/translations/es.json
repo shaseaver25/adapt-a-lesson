@@ -49,7 +49,13 @@
     "hasAccount": "¿Ya tienes una cuenta?",
     "logIn": "Iniciar sesión",
     "successTitle": "Revisa tu correo",
-    "successMessage": "Revisa tu correo para verificar tu cuenta antes de iniciar sesión."
+    "successMessage": "Revisa tu correo para verificar tu cuenta antes de iniciar sesión.",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "signIn": "Iniciar sesión",
+    "termsPrefix": "Al crear una cuenta, aceptas nuestros",
+    "terms": "Términos de servicio",
+    "and": "y",
+    "privacy": "Política de privacidad"
   },
   "forgotPassword": {
     "title": "Restablecer tu contraseña",
